@@ -11,4 +11,4 @@
   static
   ```
 
-##(Proceed to [Step 3](https://github.com/ncmcgrewdev/fs-js-lite/wiki/Tutorial-build) of the tutorial)
+## (Proceed to [Step 3](https://github.com/ncmcgrewdev/fs-js-lite/wiki/Tutorial-build) of the tutorial)
