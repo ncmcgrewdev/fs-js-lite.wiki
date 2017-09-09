@@ -25,4 +25,4 @@ You need an app in your FamilySearch partner account with an assigned redirect U
 * Click the "Add" button.
 * Click the "Save Changes" button.
 
-## (Proceed to [Step 2](https://github.com/FamilySearch/familysearch-javascript-sdk/wiki/tutorial-set-up) of the tutorial.)
+## (Proceed to [Step 2](https://github.com/ncmcgrewdev/fs-js-lite/wiki/tutorial-set-up) of the tutorial.)
