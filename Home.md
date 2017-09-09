@@ -13,7 +13,7 @@ You need an app in your FamilySearch partner account with an assigned redirect U
 * Click the "Create App" button and fill in the form. When using the JavaScript SDK the redirect URI can just be your web-accessible domain.
  * Set the redirect URI to the base path of the current domain and the app will work wherever it runs. You do not have to change this between development and production.The format for the redirect URI is `http://YOURDOMAIN`
  * For this tutorial, use the following redirect URI:
-`http://127.0.0.1:8080`
+`http://localhost:3000`
 * Click "Add", then click "Create App"
 * **Important!** When creating a new app, verify that your app key appears on the screen.
 * Click the "Save Changes" button.
