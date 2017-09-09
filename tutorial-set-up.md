@@ -2,7 +2,7 @@
 
 1. For this tutorial you will access an express.js server to process the tutorial.html file commands. Install [node.js](https://nodejs.org/en/download/package-manager/) if not previously installed.
 
-2. In a command prompt, navigate to parent directory where you want your project root and type the following commands.
+2. In a command prompt, navigate to parent directory where you want to store your project root and type the following commands.
 
   ```
   npm install -g express-generator
