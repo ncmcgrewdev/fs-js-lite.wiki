@@ -2,7 +2,7 @@
 
 **NOTE:** You must complete the previous steps of this tutorial before proceeding.
 
-This tutorial app will get you started with the FamilySearch JavaScript SDK.
+This tutorial app will get you started with the FamilySearch JavaScript SDK Lite.
 
 To complete the tutorial you will alternate between running and editing the tutorial.html file.
 
