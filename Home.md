@@ -21,7 +21,7 @@ You need an app in your FamilySearch partner account with an assigned redirect U
 **To add the redirect URI to an existing app,** follow these steps:
 * Go to [My Apps](https://grms.force.com/Developer/FSDev_MyAppsListPage) on the FamilySearch Developer site.
 * Click an existing app name to open the Details page.
-* Enter `http://127.0.0.1:8080` in the empty text box at the bottom of the list of URIs.
+* Enter `http://localhost:3000` in the empty text box at the bottom of the list of URIs.
 * Click the "Add" button.
 * Click the "Save Changes" button.
 
