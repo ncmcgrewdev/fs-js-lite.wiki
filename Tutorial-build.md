@@ -55,18 +55,7 @@ To complete the tutorial you will be editing the index.html file.
 ```
 #### public/javascripts/controller.js
 ```
-// create the module and name it myApp
-// also include ngRoute for all our routing needs
-var client = new FamilySearch({
-  environment: 'integration',
-  appKey: 'YOUR APP KEY', // you get this from your FamilySearch developer account
-  redirectUri: 'http://localhost:3000',
-  saveAccessToken: true,
-  tokenCookie: 'FS_AUTH_TOKEN',
-  maxThrottledRetries: 10,
-  pendingModifications: ['consolidate-redundant-resources', 'another-pending-mod'],
-  requestInterval: 1000
-});
+// CLIENT OBJECT GOES HERE
 
 var myApp = angular.module('myApp', ['ngRoute']);
 
@@ -93,7 +82,23 @@ Your app must first authenticate a user with FamilySearch.
 To authenticate you must use an app key that is assigned to your app by FamilySearch.
 This app key is used to obtain an access token which is required by each FamilySearch API endpoint.
 
-1. Insert the following AUTHENTICATE code into the controller.js file. 
+1. Insert the following object at the top of the controller.js file in the Client section:
+```
+var client = new FamilySearch({
+  environment: 'integration',
+  appKey: 'YOUR APP KEY', // you get this from your FamilySearch developer account
+  redirectUri: 'http://localhost:3000',
+  saveAccessToken: true,
+  tokenCookie: 'FS_AUTH_TOKEN',
+  maxThrottledRetries: 10,
+  pendingModifications: ['consolidate-redundant-resources', 'another-pending-mod'],
+  requestInterval: 1000
+});
+```
+2. Find your app key in the FamilySearch Developer website on the [My Apps](https://grms.force.com/Developer/FSDev_MyAppsListPage) page.
+3. Copy your app key into the designated line of the CLIENT object.
+
+4. Insert the following AUTHENTICATE code into the controller.js file. 
 
   ```
   // This redirects to the FamilySearch login page
@@ -102,7 +107,7 @@ This app key is used to obtain an access token which is required by each FamilyS
   }
   
   // After you login, FamilySearch redirects you to the redirect URI specified in the client object
-  // At this point, the token will be encoded as a URL parameter, so we use the following code to parse and decode the access token
+  // At this point, the token will be encoded as a URL parameter, so we use the following functions to parse and decode the access token
   $scope.checkAccessToken = function () {
     var url = $location.absUrl().split('?');
     if (url.length > 1) {
@@ -124,10 +129,26 @@ This app key is used to obtain an access token which is required by each FamilyS
     console.log("Congratulations!  You're logged in!")
   }
   ```
+5. Update home.html
+```
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+  </head>
+  <body>
+    <div data-ng-init="checkAccessToken()">
+      <div>
+        <button ng-click="login()">Login with FamilySearch</button>
+        <p>{{ message }}</p>
+      </div>
+    </div>
+  </body>
+</html>
+```
 
-2. Find your app key in the FamilySearch Developer website on the [My Apps](https://grms.force.com/Developer/FSDev_MyAppsListPage) page.
-3. Copy your app key into the designated line of the AUTHENTICATE code.
-4. Save tutorial.html and refresh the browser page that is running it.
+6. Save controller.js and refresh the browser page that is running it.  To test that your code is working, login using the Integration Account information found in your FamilySearch Developer account.
 
 ## Read the Current Tree Person
 With your access token you can now use any of the methods in the JavaScript SDK.
