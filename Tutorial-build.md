@@ -26,7 +26,7 @@ To complete the tutorial you will be editing the index.html file.
   <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.25/angular.min.js"></script>
   <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.25/angular-route.js"></script>
   <script src="https://unpkg.com/fs-js-lite@latest/dist/FamilySearch.min.js"></script>
-  <script src="javascripts/app.js"></script>
+  <script src="javascripts/controller.js"></script>
 </head>
   <body>
     <div id="main">
@@ -53,7 +53,7 @@ To complete the tutorial you will be editing the index.html file.
   </body>
 </html>
 ```
-#### public/javascripts/app.js
+#### public/javascripts/controller.js
 ```
 // create the module and name it myApp
 // also include ngRoute for all our routing needs
@@ -93,29 +93,36 @@ Your app must first authenticate a user with FamilySearch.
 To authenticate you must use an app key that is assigned to your app by FamilySearch.
 This app key is used to obtain an access token which is required by each FamilySearch API endpoint.
 
-1. Insert the following AUTHENTICATE code into the tutorial.html file. 
+1. Insert the following AUTHENTICATE code into the controller.js file. 
 
   ```
-  <script>  // Instantiate the SDK client
-    var client = new FamilySearch({  
-      // Copy your app key into the client_id parameter
-      client_id: 'YOURAPPKEYGOESHERE',
-      redirect_uri: 'http://127.0.0.1:8080',
-      save_access_token: true,
-      environment: 'sandbox'
-    });
-
-    var login = function() {
-      client.getAccessToken().then(function(){
-        return client.getCurrentUser();
-      }).then(function(response) {
-        $('#user-info').append('CONGRATULATIONS!!! User '+response.getUser().getContactName()+' is signed in.<br>The access token has been stored in a session so that future interactions in this tutorial are authenticated.<br><br>Now update the tutorial app to READ CURRENT TREE PERSON.');
-      });
-    };
-  </script>
-  <a href="#" onclick="login()"><h2>Step 1. Click to SIGN IN</h2></a><br><br>
-  <div id="user-info"></div>
-
+  // This redirects to the FamilySearch login page
+  $scope.login = function () {
+    window.location.href = client.oauthRedirectURL();
+  }
+  
+  // After you login, FamilySearch redirects you to the redirect URI specified in the client object
+  // At this point, the token will be encoded as a URL parameter, so we use the following code to parse and decode the access token
+  $scope.checkAccessToken = function () {
+    var url = $location.absUrl().split('?');
+    if (url.length > 1) {
+      getParameterByName('code');
+    }
+    else if (typeof(Storage) !== "undefined" && localStorage.getItem('fs_access_token')) {
+      client.setAccessToken(localStorage.getItem('fs_access_token'));
+      console.log("already logged in!")
+    }
+    
+  }
+  
+  var getParameterByName = function (name) {
+    var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+    var accessToken =  match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+    
+    localStorage.setItem("fs_access_token", accessToken);
+    
+    console.log("Congratulations!  You're logged in!")
+  }
   ```
 
 2. Find your app key in the FamilySearch Developer website on the [My Apps](https://grms.force.com/Developer/FSDev_MyAppsListPage) page.
