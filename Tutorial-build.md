@@ -6,36 +6,87 @@ This tutorial app will get you started with the FamilySearch JavaScript SDK Lite
 
 To complete the tutorial you will be editing the index.html file.
 
-## Create a file called index.html in {project name}/public
-1. Copy the following code into index.html using your editor.
+## Setup html and JavaScript files
+1. Create the following files with the indicated content:
+
+#### public/index.html
   ```  
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="utf-8">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>Tutorial App - FamilySearch JavaScript SDK</title>
-      <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
-      <script src="https://unpkg.com/fs-js-lite@latest/dist/FamilySearch.min.js"></script> 
-    </head>
-    <body>
-    <h2>Welcome to the FamilySearch JavaScript SDK Tutorial!!!</h2>  
-  
-    <!-- AUTHENTICATE -->
-  
-    <!-- READ CURRENT TREE PERSON  -->
-  
-    <!-- SEARCH -->
+<!DOCTYPE html>
 
-    <!-- READ PID -->
-  
-    </body>
-  </html>
+<!-- define angular app -->
+<html ng-app="myApp">
+<head>
+  <!-- SCROLLS -->
+  <!-- load bootstrap and fontawesome via CDN -->
+  <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="//netdna.bootstrapcdn.com/font-awesome/4.0.0/css/font-awesome.css" />
 
+  <!-- SPELLS -->
+  <!-- load angular via CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.25/angular.min.js"></script>
+  <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.25/angular-route.js"></script>
+  <script src="https://unpkg.com/fs-js-lite@latest/dist/FamilySearch.min.js"></script>
+  <script src="javascripts/app.js"></script>
+</head>
+  <body>
+    <div id="main">
+      <div ng-view></div>
+    </div>
+  </body>
+</html>
   ```
-2. Name the file tutorial.html and save it in your project folder.
-3. In a browser, load `http://127.0.0.1:8080/tutorial.html`, then return to these instructions.
+#### public/pages/home.html
+```
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+  </head>
+  <body>
+    <div>
+      <div>
+        <button ng-click="login()">Login with FamilySearch</button>
+        <p>{{ message }}</p>
+      </div>
+    </div>
+  </body>
+</html>
+```
+#### public/javascripts/app.js
+```
+// create the module and name it myApp
+// also include ngRoute for all our routing needs
+var client = new FamilySearch({
+  environment: 'integration',
+  appKey: 'YOUR APP KEY', // you get this from your FamilySearch developer account
+  redirectUri: 'http://localhost:3000',
+  saveAccessToken: true,
+  tokenCookie: 'FS_AUTH_TOKEN',
+  maxThrottledRetries: 10,
+  pendingModifications: ['consolidate-redundant-resources', 'another-pending-mod'],
+  requestInterval: 1000
+});
+
+var myApp = angular.module('myApp', ['ngRoute']);
+
+// configure our routes
+myApp.config(function ($routeProvider) {
+  $routeProvider
+  
+  // route for the home page
+    .when('/', {
+      templateUrl: 'pages/home.html',
+      controller: 'loginController'
+    });
+});
+
+// create the controller and inject Angular's $scope
+myApp.controller('loginController', function ($scope, $location) {
+  // AUTHENTICATE
+});
+```
+2. In a browser, load `http://localhost:3000`, then return to these instructions.
 
 ## Authenticate with FamilySearch
 Your app must first authenticate a user with FamilySearch. 
