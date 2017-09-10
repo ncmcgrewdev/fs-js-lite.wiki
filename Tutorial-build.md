@@ -4,10 +4,10 @@
 
 This tutorial app will get you started with the FamilySearch JavaScript SDK Lite.
 
-To complete the tutorial you will alternate between running and editing the tutorial.html file.
+To complete the tutorial you will be editing the index.html file.
 
-## Create and run tutorial.html
-1. Copy the following code into a text file using your editor.
+## Create a file called index.html in {project name}/public
+1. Copy the following code into index.html using your editor.
   ```  
   <!DOCTYPE html>
   <html lang="en">
@@ -17,7 +17,7 @@ To complete the tutorial you will alternate between running and editing the tuto
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>Tutorial App - FamilySearch JavaScript SDK</title>
       <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
-      <script src="//cdn.jsdelivr.net/familysearch-javascript-sdk/2.0.4/familysearch-javascript-sdk.min.js"></script> 
+      <script src="https://unpkg.com/fs-js-lite@latest/dist/FamilySearch.min.js"></script> 
     </head>
     <body>
     <h2>Welcome to the FamilySearch JavaScript SDK Tutorial!!!</h2>  
